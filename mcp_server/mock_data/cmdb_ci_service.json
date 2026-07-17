@@ -1,0 +1,114 @@
+{
+  "result": [
+    {
+      "sys_id": "svc_001",
+      "name": "Email Service",
+      "short_description": "Corporate email and calendar service",
+      "operational_status": "Operational",
+      "owned_by": "CTO Office",
+      "support_group": "Workplace Technology",
+      "business_criticality": "Critical",
+      "used_for": "Employee email, calendar, scheduling",
+      "applications": ["app_004"]
+    },
+    {
+      "sys_id": "svc_002",
+      "name": "CRM Service",
+      "short_description": "Customer relationship management service",
+      "operational_status": "Operational",
+      "owned_by": "Head of Sales",
+      "support_group": "CRM Support Team",
+      "business_criticality": "Critical",
+      "used_for": "Sales pipeline, customer service, marketing automation",
+      "applications": ["app_001", "app_015"]
+    },
+    {
+      "sys_id": "svc_003",
+      "name": "ERP Service",
+      "short_description": "Enterprise resource planning for finance and procurement",
+      "operational_status": "Operational",
+      "owned_by": "CFO Office",
+      "support_group": "ERP Support Team",
+      "business_criticality": "Critical",
+      "used_for": "Financial accounting, procurement, supply chain",
+      "applications": ["app_002"]
+    },
+    {
+      "sys_id": "svc_004",
+      "name": "IT Service Management",
+      "short_description": "ITSM platform for incident, problem, and change management",
+      "operational_status": "Operational",
+      "owned_by": "IT Service Director",
+      "support_group": "Platform Engineering",
+      "business_criticality": "Critical",
+      "used_for": "Incident management, change management, service catalog",
+      "applications": ["app_003"]
+    },
+    {
+      "sys_id": "svc_005",
+      "name": "Security Operations",
+      "short_description": "Security monitoring, threat detection, and incident response",
+      "operational_status": "Operational",
+      "owned_by": "CISO",
+      "support_group": "Security Operations",
+      "business_criticality": "Critical",
+      "used_for": "SIEM, endpoint protection, network security",
+      "applications": ["app_006", "app_007", "app_010"]
+    },
+    {
+      "sys_id": "svc_006",
+      "name": "Cloud Infrastructure",
+      "short_description": "AWS cloud platform for application hosting and services",
+      "operational_status": "Operational",
+      "owned_by": "Head of Cloud Engineering",
+      "support_group": "Cloud Platform Team",
+      "business_criticality": "Critical",
+      "used_for": "Application hosting, data storage, serverless computing",
+      "applications": ["app_012"]
+    },
+    {
+      "sys_id": "svc_007",
+      "name": "Development Collaboration",
+      "short_description": "Tools for software development team collaboration",
+      "operational_status": "Operational",
+      "owned_by": "Head of Engineering",
+      "support_group": "DevOps Team",
+      "business_criticality": "High",
+      "used_for": "Project management, documentation, code collaboration",
+      "applications": ["app_005", "app_009"]
+    },
+    {
+      "sys_id": "svc_008",
+      "name": "Unified Communications",
+      "short_description": "Video conferencing and team messaging",
+      "operational_status": "Operational",
+      "owned_by": "CTO Office",
+      "support_group": "Workplace Technology",
+      "business_criticality": "Medium",
+      "used_for": "Video meetings, webinars, team messaging",
+      "applications": ["app_013"]
+    },
+    {
+      "sys_id": "svc_009",
+      "name": "Integration Platform",
+      "short_description": "Message queuing and application integration",
+      "operational_status": "Operational",
+      "owned_by": "Head of Integration",
+      "support_group": "Integration Team",
+      "business_criticality": "High",
+      "used_for": "Async messaging, event-driven integration",
+      "applications": ["app_014"]
+    },
+    {
+      "sys_id": "svc_010",
+      "name": "Data Platform",
+      "short_description": "Enterprise database services for applications",
+      "operational_status": "Operational",
+      "owned_by": "Head of Data Engineering",
+      "support_group": "Database Administration",
+      "business_criticality": "Critical",
+      "used_for": "Transaction processing, data warehousing",
+      "applications": ["app_008"]
+    }
+  ]
+}

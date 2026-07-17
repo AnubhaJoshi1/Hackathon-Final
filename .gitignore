@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment / Secrets (NEVER commit these)
+.env
+*.env
+audit_log.jsonl
+
+# Node modules (web-ui)
+node_modules/
+web-ui/node_modules/
+
+# Build outputs
+web-ui/dist/
+
+# Pytest
+.pytest_cache/
+htmlcov/
+
+# Temporary files
+*.tmp
+*.bak

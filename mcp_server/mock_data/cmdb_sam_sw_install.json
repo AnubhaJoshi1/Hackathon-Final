@@ -1,0 +1,112 @@
+{
+  "result": [
+    {
+      "sys_id": "swi_001",
+      "software_product": "spm_001",
+      "installed_on": "srv_prod_db_01",
+      "version": "19c",
+      "install_date": "2023-03-15",
+      "status": "Active",
+      "environment": "Production"
+    },
+    {
+      "sys_id": "swi_002",
+      "software_product": "spm_001",
+      "installed_on": "srv_prod_db_02",
+      "version": "19c",
+      "install_date": "2023-03-15",
+      "status": "Active",
+      "environment": "Production"
+    },
+    {
+      "sys_id": "swi_003",
+      "software_product": "spm_001",
+      "installed_on": "srv_dev_db_01",
+      "version": "19c",
+      "install_date": "2023-06-01",
+      "status": "Active",
+      "environment": "Development"
+    },
+    {
+      "sys_id": "swi_004",
+      "software_product": "spm_004",
+      "installed_on": "srv_app_01",
+      "version": "17.0.8",
+      "install_date": "2024-01-20",
+      "status": "Active",
+      "environment": "Production"
+    },
+    {
+      "sys_id": "swi_005",
+      "software_product": "spm_005",
+      "installed_on": "srv_legacy_01",
+      "version": "11.0.20",
+      "install_date": "2022-04-10",
+      "status": "Active",
+      "environment": "Production"
+    },
+    {
+      "sys_id": "swi_006",
+      "software_product": "spm_005",
+      "installed_on": "srv_legacy_02",
+      "version": "11.0.18",
+      "install_date": "2021-11-05",
+      "status": "Active",
+      "environment": "Production"
+    },
+    {
+      "sys_id": "swi_007",
+      "software_product": "spm_007",
+      "installed_on": "srv_prod_app_01",
+      "version": "9.3",
+      "install_date": "2024-06-15",
+      "status": "Active",
+      "environment": "Production"
+    },
+    {
+      "sys_id": "swi_008",
+      "software_product": "spm_008",
+      "installed_on": "srv_win_app_01",
+      "version": "2022",
+      "install_date": "2024-02-01",
+      "status": "Active",
+      "environment": "Production"
+    },
+    {
+      "sys_id": "swi_009",
+      "software_product": "spm_009",
+      "installed_on": "srv_win_legacy_01",
+      "version": "2016",
+      "install_date": "2019-03-20",
+      "status": "Active",
+      "environment": "Production"
+    },
+    {
+      "sys_id": "swi_010",
+      "software_product": "spm_009",
+      "installed_on": "srv_win_legacy_02",
+      "version": "2016",
+      "install_date": "2019-03-20",
+      "status": "Active",
+      "environment": "Production"
+    },
+    {
+      "sys_id": "swi_011",
+      "software_product": "spm_010",
+      "installed_on": "srv_app_02",
+      "version": "10.1.15",
+      "install_date": "2024-08-01",
+      "status": "Active",
+      "environment": "Production"
+    },
+    {
+      "sys_id": "swi_012",
+      "software_product": "spm_012",
+      "installed_on": "rds_prod_01",
+      "version": "16.1",
+      "install_date": "2024-10-01",
+      "status": "Active",
+      "environment": "Production"
+    }
+  ]
+}

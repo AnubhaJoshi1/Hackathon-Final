@@ -1,0 +1,19 @@
+{
+  "title": "get_vendor_exposure",
+  "description": "Get consolidated vendor exposure report — applications, contracts, licenses, total spend",
+  "type": "object",
+  "properties": {
+    "vendor_name": {
+      "type": "string",
+      "description": "Vendor name to get exposure report for. If omitted, returns top-N vendors by contract value."
+    },
+    "top_n": {
+      "type": "integer",
+      "description": "Number of top vendors to return when vendor_name is not specified (default 10)",
+      "minimum": 1,
+      "maximum": 50,
+      "default": 10
+    }
+  },
+  "additionalProperties": false
+}

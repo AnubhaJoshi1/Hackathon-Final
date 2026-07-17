@@ -1,0 +1,32 @@
+{
+  "title": "search_applications",
+  "description": "Search CMDB for business applications by name, category, vendor, or status",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Application name to search for (partial match, case-insensitive)"
+    },
+    "category": {
+      "type": "string",
+      "description": "Application category (e.g., CRM, ERP, Security, DevOps, Productivity, Infrastructure)"
+    },
+    "vendor": {
+      "type": "string",
+      "description": "Vendor name to filter by (partial match, case-insensitive)"
+    },
+    "operational_status": {
+      "type": "string",
+      "description": "Operational status filter",
+      "enum": ["Operational", "Retired", "Pipeline"]
+    },
+    "limit": {
+      "type": "integer",
+      "description": "Maximum number of results to return (default 20, max 100)",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 20
+    }
+  },
+  "additionalProperties": false
+}

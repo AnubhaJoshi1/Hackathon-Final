@@ -1,0 +1,34 @@
+{
+  "title": "search_contracts",
+  "description": "Search contracts by vendor, type, state, or expiry date range",
+  "type": "object",
+  "properties": {
+    "vendor": {
+      "type": "string",
+      "description": "Vendor name to filter contracts by (partial match, case-insensitive)"
+    },
+    "contract_type": {
+      "type": "string",
+      "description": "Contract type filter",
+      "enum": ["Service", "License", "Maintenance", "Subscription"]
+    },
+    "state": {
+      "type": "string",
+      "description": "Contract state filter",
+      "enum": ["Active", "Expired", "Pending", "Cancelled"]
+    },
+    "expiring_within_days": {
+      "type": "integer",
+      "description": "Find contracts expiring within this many days from today",
+      "minimum": 1
+    },
+    "limit": {
+      "type": "integer",
+      "description": "Maximum number of results to return (default 20, max 100)",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 20
+    }
+  },
+  "additionalProperties": false
+}

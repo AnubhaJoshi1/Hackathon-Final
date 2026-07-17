@@ -1,0 +1,224 @@
+{
+  "result": [
+    {
+      "sys_id": "vendor_001",
+      "name": "Oracle",
+      "vendor": true,
+      "industry": "Enterprise Software",
+      "city": "Austin",
+      "country": "United States",
+      "website": "https://www.oracle.com",
+      "contact": "John Smith",
+      "notes": "Major database and cloud infrastructure provider"
+    },
+    {
+      "sys_id": "vendor_002",
+      "name": "Microsoft",
+      "vendor": true,
+      "industry": "Technology",
+      "city": "Redmond",
+      "country": "United States",
+      "website": "https://www.microsoft.com",
+      "contact": "Sarah Johnson",
+      "notes": "Office 365, Azure, Windows, and enterprise solutions provider"
+    },
+    {
+      "sys_id": "vendor_003",
+      "name": "SAP",
+      "vendor": true,
+      "industry": "Enterprise Software",
+      "city": "Walldorf",
+      "country": "Germany",
+      "website": "https://www.sap.com",
+      "contact": "Hans Mueller",
+      "notes": "ERP, business intelligence, and enterprise applications"
+    },
+    {
+      "sys_id": "vendor_004",
+      "name": "Salesforce",
+      "vendor": true,
+      "industry": "Cloud Computing",
+      "city": "San Francisco",
+      "country": "United States",
+      "website": "https://www.salesforce.com",
+      "contact": "Emily Davis",
+      "notes": "CRM platform and cloud-based business applications"
+    },
+    {
+      "sys_id": "vendor_005",
+      "name": "ServiceNow",
+      "vendor": true,
+      "industry": "IT Service Management",
+      "city": "Santa Clara",
+      "country": "United States",
+      "website": "https://www.servicenow.com",
+      "contact": "Michael Brown",
+      "notes": "ITSM, ITOM, and workflow automation platform"
+    },
+    {
+      "sys_id": "vendor_006",
+      "name": "AWS",
+      "vendor": true,
+      "industry": "Cloud Computing",
+      "city": "Seattle",
+      "country": "United States",
+      "website": "https://aws.amazon.com",
+      "contact": "David Wilson",
+      "notes": "Cloud infrastructure, compute, storage, and managed services"
+    },
+    {
+      "sys_id": "vendor_007",
+      "name": "Atlassian",
+      "vendor": true,
+      "industry": "Software Development Tools",
+      "city": "Sydney",
+      "country": "Australia",
+      "website": "https://www.atlassian.com",
+      "contact": "James Taylor",
+      "notes": "Jira, Confluence, Bitbucket — collaboration and DevOps tools"
+    },
+    {
+      "sys_id": "vendor_008",
+      "name": "Palo Alto Networks",
+      "vendor": true,
+      "industry": "Cybersecurity",
+      "city": "Santa Clara",
+      "country": "United States",
+      "website": "https://www.paloaltonetworks.com",
+      "contact": "Lisa Chen",
+      "notes": "Next-gen firewalls, cloud security, and threat intelligence"
+    },
+    {
+      "sys_id": "vendor_009",
+      "name": "Splunk",
+      "vendor": true,
+      "industry": "Data Analytics",
+      "city": "San Francisco",
+      "country": "United States",
+      "website": "https://www.splunk.com",
+      "contact": "Robert Martinez",
+      "notes": "SIEM, log analytics, observability, and security operations"
+    },
+    {
+      "sys_id": "vendor_010",
+      "name": "Cisco",
+      "vendor": true,
+      "industry": "Networking",
+      "city": "San Jose",
+      "country": "United States",
+      "website": "https://www.cisco.com",
+      "contact": "Karen White",
+      "notes": "Networking infrastructure, collaboration, and security solutions"
+    },
+    {
+      "sys_id": "vendor_011",
+      "name": "IBM",
+      "vendor": true,
+      "industry": "Technology",
+      "city": "Armonk",
+      "country": "United States",
+      "website": "https://www.ibm.com",
+      "contact": "Thomas Anderson",
+      "notes": "Hybrid cloud, AI, mainframe, and consulting services"
+    },
+    {
+      "sys_id": "vendor_012",
+      "name": "CrowdStrike",
+      "vendor": true,
+      "industry": "Cybersecurity",
+      "city": "Austin",
+      "country": "United States",
+      "website": "https://www.crowdstrike.com",
+      "contact": "Jennifer Lee",
+      "notes": "Endpoint detection and response, threat hunting platform"
+    },
+    {
+      "sys_id": "vendor_013",
+      "name": "Snowflake",
+      "vendor": true,
+      "industry": "Data Analytics",
+      "city": "Bozeman",
+      "country": "United States",
+      "website": "https://www.snowflake.com",
+      "contact": "Alex Rivera",
+      "notes": "Cloud data warehouse and analytics platform"
+    },
+    {
+      "sys_id": "vendor_014",
+      "name": "Datadog",
+      "vendor": true,
+      "industry": "Observability",
+      "city": "New York",
+      "country": "United States",
+      "website": "https://www.datadoghq.com",
+      "contact": "Marie Dupont",
+      "notes": "Cloud monitoring, APM, and log management"
+    },
+    {
+      "sys_id": "vendor_015",
+      "name": "Workday",
+      "vendor": true,
+      "industry": "Enterprise Software",
+      "city": "Pleasanton",
+      "country": "United States",
+      "website": "https://www.workday.com",
+      "contact": "Patricia Adams",
+      "notes": "HR management, financial planning, and analytics"
+    },
+    {
+      "sys_id": "vendor_016",
+      "name": "Zscaler",
+      "vendor": true,
+      "industry": "Cybersecurity",
+      "city": "San Jose",
+      "country": "United States",
+      "website": "https://www.zscaler.com",
+      "contact": "Daniel Park",
+      "notes": "Zero trust network access, secure web gateway"
+    },
+    {
+      "sys_id": "vendor_017",
+      "name": "Monday.com",
+      "vendor": true,
+      "industry": "Project Management",
+      "city": "Tel Aviv",
+      "country": "Israel",
+      "website": "https://www.monday.com",
+      "contact": "Noa Levy",
+      "notes": "Work management and project tracking platform"
+    },
+    {
+      "sys_id": "vendor_018",
+      "name": "Miro",
+      "vendor": true,
+      "industry": "Collaboration",
+      "city": "San Francisco",
+      "country": "United States",
+      "website": "https://www.miro.com",
+      "contact": "Andrey Khusid",
+      "notes": "Online collaborative whiteboarding and visual workspace"
+    },
+    {
+      "sys_id": "vendor_019",
+      "name": "GitLab",
+      "vendor": true,
+      "industry": "Software Development Tools",
+      "city": "San Francisco",
+      "country": "United States",
+      "website": "https://about.gitlab.com",
+      "contact": "Sid Sijbrandij",
+      "notes": "DevSecOps platform — CI/CD, source control, security scanning"
+    },
+    {
+      "sys_id": "vendor_020",
+      "name": "Freshworks",
+      "vendor": true,
+      "industry": "IT Service Management",
+      "city": "Chennai",
+      "country": "India",
+      "website": "https://www.freshworks.com",
+      "contact": "Girish Mathrubootham",
+      "notes": "IT helpdesk, CRM, and customer support — budget alternative"
+    }
+  ]
+}

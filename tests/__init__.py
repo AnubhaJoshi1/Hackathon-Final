@@ -1,0 +1,1 @@
+"""CMDB Insight test suite."""

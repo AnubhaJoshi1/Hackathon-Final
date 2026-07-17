@@ -1,0 +1,21 @@
+{
+  "title": "find_similar_solutions",
+  "description": "Find existing applications that provide similar capabilities to a described need",
+  "type": "object",
+  "properties": {
+    "capability_description": {
+      "type": "string",
+      "description": "Free text description of the capability or solution you are looking for",
+      "minLength": 3
+    },
+    "limit": {
+      "type": "integer",
+      "description": "Maximum number of similar solutions to return (default 5, max 20)",
+      "minimum": 1,
+      "maximum": 20,
+      "default": 5
+    }
+  },
+  "required": ["capability_description"],
+  "additionalProperties": false
+}

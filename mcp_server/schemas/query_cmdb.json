@@ -1,0 +1,52 @@
+{
+  "title": "query_cmdb",
+  "description": "Generic CMDB table query with filters — respects deny-list and row limits",
+  "type": "object",
+  "properties": {
+    "table": {
+      "type": "string",
+      "description": "ServiceNow table name to query (e.g., cmdb_ci_appl, alm_license, ast_contract, core_company)",
+      "minLength": 1
+    },
+    "filters": {
+      "type": "array",
+      "description": "Array of filter conditions to apply",
+      "items": {
+        "type": "object",
+        "properties": {
+          "field": {
+            "type": "string",
+            "description": "Field name to filter on"
+          },
+          "operator": {
+            "type": "string",
+            "description": "Comparison operator",
+            "enum": ["=", "!=", "LIKE", ">", "<", ">=", "<=", "IN"]
+          },
+          "value": {
+            "type": "string",
+            "description": "Value to compare against (for IN operator, use comma-separated values)"
+          }
+        },
+        "required": ["field", "operator", "value"],
+        "additionalProperties": false
+      }
+    },
+    "fields": {
+      "type": "array",
+      "description": "List of field names to include in results (omit for all fields)",
+      "items": {
+        "type": "string"
+      }
+    },
+    "limit": {
+      "type": "integer",
+      "description": "Maximum number of results to return (default 20, max 100)",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 20
+    }
+  },
+  "required": ["table"],
+  "additionalProperties": false
+}

@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CMDB Insight — Technology Landscape Assistant</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #eff6ff;
+            --surface: #ffffff;
+            --bg: #f8fafc;
+            --border: #e2e8f0;
+            --text: #1e293b;
+            --text-secondary: #64748b;
+            --text-muted: #94a3b8;
+            --success: #059669;
+            --warning: #d97706;
+            --error: #dc2626;
+            --user-bg: #f0fdf4;
+            --user-border: #bbf7d0;
+            --bot-bg: #ffffff;
+            --bot-border: #e2e8f0;
+            --radius: 12px;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.05);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -4px rgba(0,0,0,0.04);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--text); }
+
+        /* Disclosure */
+        .disclosure { background: linear-gradient(135deg, #fefce8, #fffbeb); border-bottom: 1px solid #fde68a; padding: 10px 24px; font-size: 13px; color: #92400e; display: flex; align-items: center; gap: 8px; }
+        .disclosure svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+        /* Header */
+        .header { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; border-bottom: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow-sm); }
+        .header-left { display: flex; align-items: center; gap: 12px; }
+        .header-logo { width: 36px; height: 36px; background: linear-gradient(135deg, var(--primary), #7c3aed); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 14px; }
+        .header-title { font-size: 17px; font-weight: 600; color: var(--text); }
+        .header-badge { font-size: 10px; color: var(--text-muted); background: var(--bg); padding: 2px 8px; border-radius: 10px; border: 1px solid var(--border); text-transform: uppercase; letter-spacing: 0.5px; }
+        .header-right { display: flex; align-items: center; gap: 10px; }
+        .header-user { font-size: 13px; color: var(--text-secondary); display: flex; align-items: center; gap: 6px; }
+        .header-user-dot { width: 8px; height: 8px; background: var(--success); border-radius: 50%; }
+        .model-select { font-size: 12px; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); cursor: pointer; color: var(--text); font-weight: 500; outline: none; }
+        .model-select:focus { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(37,99,235,0.1); }
+        .btn { font-size: 12px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); cursor: pointer; color: var(--text-secondary); font-weight: 500; transition: all 0.15s; }
+        .btn:hover { background: var(--bg); border-color: #cbd5e1; }
+        .btn-danger { color: var(--error); border-color: #fecaca; }
+        .btn-danger:hover { background: #fef2f2; }
+
+        /* Chat Container */
+        .chat-wrap { flex: 1; overflow-y: auto; scroll-behavior: smooth; }
+        .chat-inner { max-width: 820px; margin: 0 auto; padding: 24px 20px; }
+
+        /* Empty State */
+        .empty { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 40px; text-align: center; }
+        .empty-icon { width: 64px; height: 64px; background: linear-gradient(135deg, var(--primary-light), #ede9fe); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
+        .empty-icon svg { width: 32px; height: 32px; color: var(--primary); }
+        .empty h2 { font-size: 20px; color: var(--text); margin-bottom: 8px; font-weight: 600; }
+        .empty p { font-size: 14px; color: var(--text-secondary); max-width: 440px; line-height: 1.6; }
+        .examples { margin-top: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; max-width: 560px; }
+        .example-btn { padding: 12px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; font-size: 13px; color: var(--text-secondary); cursor: pointer; text-align: left; transition: all 0.15s; line-height: 1.4; }
+        .example-btn:hover { border-color: var(--primary); background: var(--primary-light); color: var(--primary-dark); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+
+        /* Messages */
+        .msg { display: flex; gap: 12px; margin-bottom: 20px; animation: fadeIn 0.3s ease; }
+        .msg.user { flex-direction: row-reverse; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .msg-avatar { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; flex-shrink: 0; }
+        .msg-avatar.user { background: #d1fae5; color: #065f46; }
+        .msg-avatar.bot { background: linear-gradient(135deg, var(--primary-light), #ede9fe); color: var(--primary); }
+        .msg-content { max-width: 72%; }
+        .msg-bubble { padding: 12px 16px; border-radius: var(--radius); font-size: 14px; line-height: 1.5; word-wrap: break-word; box-shadow: var(--shadow-sm); }
+        .msg-bubble.user { background: var(--user-bg); border: 1px solid var(--user-border); border-bottom-right-radius: 4px; white-space: pre-wrap; }
+        .msg-bubble.bot { background: var(--bot-bg); border: 1px solid var(--bot-border); border-bottom-left-radius: 4px; }
+        .msg-bubble.error { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+        .msg-time { font-size: 11px; color: var(--text-muted); margin-top: 4px; padding: 0 4px; }
+
+        /* Markdown rendering styles */
+        .markdown-body h2 { font-size: 15px; font-weight: 700; margin: 8px 0 4px 0; color: var(--text); }
+        .markdown-body h3 { font-size: 14px; font-weight: 600; margin: 6px 0 3px 0; color: var(--text); }
+        .markdown-body h4 { font-size: 13px; font-weight: 600; margin: 5px 0 2px 0; color: var(--text); }
+        .markdown-body p { margin: 2px 0; line-height: 1.5; }
+        .markdown-body p:first-child { margin-top: 0; }
+        .markdown-body p:last-child { margin-bottom: 0; }
+        .markdown-body strong { font-weight: 600; }
+        .markdown-body em { font-style: italic; }
+        .markdown-body code { background: #f1f5f9; padding: 1px 5px; border-radius: 3px; font-size: 12px; font-family: 'Consolas', 'Monaco', monospace; }
+        .markdown-body ul { margin: 3px 0; padding-left: 18px; list-style: disc; }
+        .markdown-body li { margin: 1px 0; line-height: 1.4; }
+        .markdown-body hr { border: none; border-top: 1px solid var(--border); margin: 8px 0; }
+        .markdown-body table { width: 100%; border-collapse: collapse; margin: 6px 0; font-size: 12px; }
+        .markdown-body table td { padding: 4px 8px; border: 1px solid var(--border); }
+        .markdown-body table tr:nth-child(odd) { background: #f8fafc; }
+        .markdown-body table tr:first-child { background: #f1f5f9; font-weight: 600; }
+
+        /* Citation styles */
+        .markdown-body .citation { display: inline; background: #f0f9ff; color: #0369a1; font-size: 12px; padding: 1px 6px; border-radius: 3px; border: 1px solid #bae6fd; font-family: 'Consolas', monospace; white-space: nowrap; }
+
+        /* Sources */
+        .sources { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; }
+        .sources::before { content: 'Sources consulted:'; font-size: 11px; font-weight: 700; color: var(--text); margin-right: 4px; }
+        .source { font-size: 11px; padding: 4px 12px; border-radius: 6px; background: #1e40af; color: #ffffff; border: none; font-weight: 700; letter-spacing: 0.2px; }
+
+        /* Export buttons */
+        .export-btns { display: flex; gap: 6px; margin-top: 8px; }
+        .export-btn { font-size: 11px; padding: 3px 10px; border-radius: 6px; background: #f8fafc; color: var(--text-secondary); border: 1px solid var(--border); cursor: pointer; font-weight: 500; transition: all 0.15s; }
+        .export-btn:hover { background: #f1f5f9; color: var(--text); border-color: #94a3b8; }
+
+        /* Copy button */
+        .copy-btn { font-size: 11px; padding: 3px 10px; border-radius: 6px; background: #f8fafc; color: var(--text-secondary); border: 1px solid var(--border); cursor: pointer; font-weight: 500; transition: all 0.15s; }
+        .copy-btn:hover { background: #f1f5f9; color: var(--text); border-color: #94a3b8; }
+        .copy-btn.copied { background: #d1fae5; color: #065f46; border-color: #6ee7b7; }
+
+        /* Status badges (inline in markdown) */
+        .markdown-body .status-compliant { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 4px; background: #d1fae5; color: #065f46; font-weight: 600; }
+        .markdown-body .status-noncompliant { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 4px; background: #fee2e2; color: #991b1b; font-weight: 600; }
+        .markdown-body .status-overallocated { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 4px; background: #fee2e2; color: #991b1b; font-weight: 600; }
+        .markdown-body .status-active { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 4px; background: #d1fae5; color: #065f46; font-weight: 600; }
+        .markdown-body .status-expired { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 4px; background: #f3f4f6; color: #6b7280; font-weight: 600; }
+        .markdown-body .status-expiring { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 4px; background: #fef3c7; color: #92400e; font-weight: 600; }
+        .markdown-body .status-pending { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 4px; background: #e0e7ff; color: #3730a3; font-weight: 600; }
+        .markdown-body .status-retired { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 4px; background: #f3f4f6; color: #6b7280; font-weight: 600; }
+        .markdown-body .status-operational { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 4px; background: #d1fae5; color: #065f46; font-weight: 600; }
+        .markdown-body .status-critical { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 4px; background: #fee2e2; color: #991b1b; font-weight: 600; }
+
+        /* Summary card */
+        .summary-card { background: linear-gradient(135deg, #eff6ff, #f0fdf4); border: 1px solid #bfdbfe; border-radius: 10px; padding: 12px 16px; margin-bottom: 10px; }
+        .summary-card .summary-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+        .summary-card .summary-metrics { display: flex; flex-wrap: wrap; gap: 12px; }
+        .summary-card .metric { font-size: 12px; color: var(--text-secondary); }
+        .summary-card .metric strong { font-size: 16px; color: var(--text); display: block; }
+
+        /* Loading */
+        .loading-wrap { display: flex; gap: 12px; margin-bottom: 20px; animation: fadeIn 0.3s ease; }
+        .loading-bubble { padding: 16px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); display: flex; align-items: center; gap: 12px; box-shadow: var(--shadow-sm); }
+        .loading-dots { display: flex; gap: 5px; }
+        .loading-dot { width: 8px; height: 8px; background: var(--primary); border-radius: 50%; opacity: 0.4; animation: pulse 1.4s infinite; }
+        .loading-dot:nth-child(2) { animation-delay: 0.2s; }
+        .loading-dot:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes pulse { 0%,80%,100% { opacity: 0.4; transform: scale(1); } 40% { opacity: 1; transform: scale(1.2); } }
+        .loading-text { font-size: 13px; color: var(--text-secondary); }
+
+        /* Input Area */
+        .input-area { border-top: 1px solid var(--border); padding: 16px 24px; background: var(--surface); box-shadow: 0 -2px 8px rgba(0,0,0,0.03); }
+        .input-wrap { max-width: 820px; margin: 0 auto; }
+        .input-row { display: flex; gap: 10px; align-items: flex-end; }
+        .input-row textarea { flex: 1; resize: none; border: 1.5px solid var(--border); border-radius: var(--radius); padding: 12px 16px; font-size: 14px; font-family: inherit; outline: none; min-height: 46px; max-height: 140px; transition: border-color 0.15s; line-height: 1.5; }
+        .input-row textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+        .input-row textarea:disabled { background: var(--bg); color: var(--text-muted); }
+        .send-btn { padding: 12px 20px; background: var(--primary); color: white; border: none; border-radius: var(--radius); font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.15s; display: flex; align-items: center; gap: 6px; }
+        .send-btn:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+        .send-btn:disabled { background: #cbd5e1; cursor: not-allowed; transform: none; box-shadow: none; }
+        .send-btn svg { width: 16px; height: 16px; }
+        .input-hint { font-size: 11px; color: var(--text-muted); text-align: center; margin-top: 8px; }
+
+        /* Login */
+        .login { display: flex; align-items: center; justify-content: center; height: 100vh; background: linear-gradient(135deg, #f8fafc, #eff6ff); }
+        .login-card { background: var(--surface); border-radius: 16px; box-shadow: var(--shadow-lg); padding: 48px 40px; width: 100%; max-width: 400px; text-align: center; }
+        .login-logo { width: 56px; height: 56px; background: linear-gradient(135deg, var(--primary), #7c3aed); border-radius: 14px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 20px; margin: 0 auto 20px; }
+        .login-card h1 { font-size: 24px; color: var(--text); margin-bottom: 4px; font-weight: 700; }
+        .login-card .sub { font-size: 14px; color: var(--text-secondary); margin-bottom: 28px; }
+        .login-card input { width: 100%; padding: 12px 16px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 14px; outline: none; transition: border-color 0.15s; }
+        .login-card input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+        .login-card button { width: 100%; padding: 12px; background: var(--primary); color: white; border: none; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 12px; transition: all 0.15s; }
+        .login-card button:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+        .login-card button:disabled { background: #cbd5e1; transform: none; box-shadow: none; }
+        .login-card .note { font-size: 12px; color: var(--text-muted); margin-top: 20px; line-height: 1.5; }
+    </style>
+</head>
+<body>
+    <div id="app"></div>
+    <script>
+        const API = window.location.origin;
+        let authed = false, user = '', msgs = [], loading = false;
+        let authToken = '';
+        let selectedModel = 'us.anthropic.claude-sonnet-4-20250514-v1:0';
+        const s = sessionStorage.getItem('cmdb-auth');
+        if (s) {
+            const d = JSON.parse(s);
+            if (d.token) {
+                authed = true;
+                user = d.username;
+                authToken = d.token;
+            } else {
+                // Stale session without token — clear it
+                sessionStorage.removeItem('cmdb-auth');
+            }
+        }
+
+        function render() {
+            document.getElementById('app').innerHTML = authed ? chatView() : loginView();
+            if (authed) scrollBottom();
+        }
+
+        function loginView() {
+            return `<div class="login"><div class="login-card">
+                <div class="login-logo" style="background:linear-gradient(135deg,#1B4F72,#2E86C1);font-size:14px;letter-spacing:1px;">ST</div>
+                <h1>CMDB Insight</h1>
+                <p class="sub">Severn Trent — Technology Landscape Assistant</p>
+                <input type="text" id="li" placeholder="Username (try: architect, analyst, admin)" autofocus onkeydown="if(event.key==='Enter')doLogin()">
+                <button onclick="doLogin()">Sign In</button>
+                <p id="login-error" style="color:#dc2626;font-size:12px;margin-top:8px;min-height:16px;"></p>
+                <p class="note">Prototype — Production uses corporate Entra ID SSO with MFA.<br>Try: <strong>architect</strong>, <strong>analyst</strong>, <strong>admin</strong> (authorized) or <strong>unauthorized</strong> (denied)</p>
+            </div></div>`;
+        }
+
+        function chatView() {
+            return `
+            <div class="disclosure">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span><strong>AI-Powered Assistant</strong> — Responses are generated from CMDB data and may contain errors. Verify critical information independently.</span>
+            </div>
+            <div class="header">
+                <div class="header-left">
+                    <div class="header-logo" style="background:#1B4F72;font-size:10px;width:auto;padding:0 8px;letter-spacing:0.5px;">ST</div>
+                    <span class="header-title">CMDB Insight</span>
+                    <span class="header-badge">Beta</span>
+                    <!-- To use the actual Severn Trent logo: replace the div above with:
+                    <img src="/static/logo.png" alt="Severn Trent" style="height:28px;margin-right:8px;"> -->
+                </div>
+                <div class="header-right">
+                    <select id="model-select" class="model-select" onchange="onModelChange(this.value)">
+                        <option value="us.anthropic.claude-sonnet-4-20250514-v1:0">Claude Sonnet 4</option>
+                        <option value="us.amazon.nova-pro-v1:0">Amazon Nova Pro</option>
+                        <option value="us.amazon.nova-lite-v1:0">Amazon Nova Lite</option>
+                    </select>
+                    <div class="header-user"><span class="header-user-dot"></span>${user}</div>
+                    <button class="btn" onclick="clearChat()">New Chat</button>
+                    <button class="btn btn-danger" onclick="doLogout()">Logout</button>
+                </div>
+            </div>
+            <div class="chat-wrap" id="cw">
+                ${msgs.length === 0 ? emptyView() : `<div class="chat-inner">${msgsView()}</div>`}
+            </div>
+            <div class="input-area"><div class="input-wrap">
+                <div class="input-row">
+                    <textarea id="ci" placeholder="Ask about licenses, contracts, vendors, applications, costs..." rows="1" onkeydown="handleKey(event)" ${loading||!authToken?'disabled':''} oninput="autoR(this)"></textarea>
+                    <button class="send-btn" onclick="send()" ${loading||!authToken?'disabled':''}>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                        Send
+                    </button>
+                </div>
+                <p class="input-hint">Enter to send · Shift+Enter for new line · Powered by Claude Sonnet on Amazon Bedrock</p>
+            </div></div>`;
+        }
+
+        function emptyView() {
+            return `<div class="empty">
+                <div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg></div>
+                <h2>What would you like to know?</h2>
+                <p>I can help you explore your technology landscape — licenses, contracts, vendor exposure, applications, and cost optimisation opportunities.</p>
+                <div class="examples">
+                    <div class="example-btn" onclick="ask('What is our total exposure to Oracle?')">What is our total exposure to Oracle?</div>
+                    <div class="example-btn" onclick="ask('Show me all non-compliant licenses')">Show me all non-compliant licenses</div>
+                    <div class="example-btn" onclick="ask('Which contracts expire in the next 90 days?')">Which contracts expire in the next 90 days?</div>
+                    <div class="example-btn" onclick="ask('Find tools similar to a project management platform')">Find tools similar to a project management platform</div>
+                    <div class="example-btn" onclick="ask('Where do we have duplicate ITSM tools?')">Where do we have duplicate ITSM tools?</div>
+                    <div class="example-btn" onclick="ask('What are our top 5 vendors by spend?')">What are our top 5 vendors by spend?</div>
+                </div>
+            </div>`;
+        }
+
+        function msgsView() {
+            let h = '';
+            for (let i = 0; i < msgs.length; i++) {
+                const m = msgs[i];
+                const t = new Date(m.ts).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+                if (m.role === 'user') {
+                    h += `<div class="msg user"><div class="msg-avatar user">You</div><div class="msg-content"><div class="msg-bubble user">${esc(m.content)}</div><div class="msg-time">${t}</div></div></div>`;
+                } else {
+                    const cls = m.err ? 'error' : 'bot';
+                    let src = '';
+                    if (m.tools && m.tools.length) src = `<div class="sources">${m.tools.map(t=>`<span class="source">${t.replace(/_tool$/,'').replace(/_/g,' ')}</span>`).join('')}</div>`;
+                    const actionBtns = m.err ? '' : `<div class="export-btns"><button class="copy-btn" onclick="copyResponse(this,${i})" title="Copy to clipboard">&#128203; Copy</button><button class="export-btn" onclick="exportAs('md',${i})" title="Download as Markdown">&#8681; MD</button><button class="export-btn" onclick="exportAs('csv',${i})" title="Download as CSV">&#8681; CSV</button></div>`;
+                    h += `<div class="msg"><div class="msg-avatar bot">AI</div><div class="msg-content"><div class="msg-bubble ${cls} markdown-body">${m.err ? esc(m.content) : renderMarkdown(m.content)}</div>${src}${actionBtns}<div class="msg-time">${t}</div></div></div>`;
+                }
+            }
+            if (loading) h += `<div class="loading-wrap"><div class="msg-avatar bot">AI</div><div class="loading-bubble"><div class="loading-dots"><div class="loading-dot"></div><div class="loading-dot"></div><div class="loading-dot"></div></div><span class="loading-text">Investigating your question...</span></div></div>`;
+            return h;
+        }
+
+        async function doLogin() {
+            const v = document.getElementById('li').value.trim();
+            if (!v) return;
+
+            // Call auth endpoint
+            try {
+                const res = await fetch(`${API}/auth/login`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({username: v, password: 'any'}),
+                });
+
+                if (!res.ok) {
+                    const err = await res.json();
+                    const errEl = document.getElementById('login-error');
+                    if (errEl) errEl.textContent = err.detail || 'Authentication failed';
+                    return;
+                }
+
+                const data = await res.json();
+                authToken = data.id_token;
+                user = data.user.name || v;
+                authed = true;
+                sessionStorage.setItem('cmdb-auth', JSON.stringify({username: user, token: authToken, groups: data.user.groups}));
+                render();
+                setTimeout(() => document.getElementById('ci')?.focus(), 100);
+            } catch (e) {
+                const errEl = document.getElementById('login-error');
+                if (errEl) errEl.textContent = 'Cannot connect to server. Is it running?';
+            }
+        }
+
+        function doLogout() { authed=false;user='';authToken='';msgs=[];sessionStorage.removeItem('cmdb-auth');render(); }
+        function clearChat() { msgs=[];render(); }
+        function onModelChange(modelId) { selectedModel = modelId; }
+        function handleKey(e) { if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();} }
+        function autoR(el) { el.style.height='auto';el.style.height=Math.min(el.scrollHeight,140)+'px'; }
+        function ask(t) { document.getElementById('ci').value=t;send(); }
+        function scrollBottom() { const c=document.getElementById('cw'); if(c) setTimeout(()=>c.scrollTop=c.scrollHeight,50); }
+        function esc(t) { const d=document.createElement('div');d.textContent=t;return d.innerHTML; }
+
+        function copyResponse(btn, msgIndex) {
+            const m = msgs[msgIndex];
+            if (!m || !m.content) return;
+            navigator.clipboard.writeText(m.content).then(() => {
+                btn.classList.add('copied');
+                btn.innerHTML = '&#10003; Copied';
+                setTimeout(() => { btn.classList.remove('copied'); btn.innerHTML = '&#128203; Copy'; }, 2000);
+            });
+        }
+
+        function exportAs(format, msgIndex) {
+            const m = msgs[msgIndex];
+            if (!m || !m.content) return;
+
+            let content, filename, mimeType;
+            const timestamp = new Date().toISOString().slice(0,10);
+
+            if (format === 'md') {
+                content = exportAsMarkdown(m);
+                filename = `cmdb-insight-${timestamp}.md`;
+                mimeType = 'text/markdown';
+            } else {
+                content = exportAsCSV(m);
+                filename = `cmdb-insight-${timestamp}.csv`;
+                mimeType = 'text/csv';
+            }
+
+            // Trigger download
+            const blob = new Blob([content], { type: mimeType });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function exportAsMarkdown(m) {
+            let md = `# CMDB Insight Query Result\n\n`;
+            md += `**Date:** ${new Date(m.ts).toLocaleString()}\n\n`;
+            if (m.tools && m.tools.length) {
+                md += `**Tools consulted:** ${m.tools.map(t => t.replace(/_tool$/, '').replace(/_/g, ' ')).join(', ')}\n\n`;
+            }
+            md += `---\n\n`;
+            md += m.content;
+            md += `\n\n---\n*Exported from CMDB Insight*\n`;
+            return md;
+        }
+
+        function exportAsCSV(m) {
+            const text = m.content;
+            const lines = text.split('\n');
+            let csvRows = [];
+            let headers = [];
+            let foundTable = false;
+
+            for (const line of lines) {
+                const trimmed = line.trim();
+
+                // Detect markdown table rows (| col | col |)
+                if (trimmed.startsWith('|') && trimmed.endsWith('|')) {
+                    const cells = trimmed.split('|').filter(c => c.trim() !== '');
+
+                    // Skip separator rows (|---|---|)
+                    if (cells.every(c => /^[\s\-:]+$/.test(c))) continue;
+
+                    const cleaned = cells.map(c => cleanCell(c));
+
+                    if (!foundTable) {
+                        // First table row = headers
+                        headers = cleaned;
+                        csvRows.push(cleaned.map(c => csvEscape(c)).join(','));
+                        foundTable = true;
+                    } else {
+                        csvRows.push(cleaned.map(c => csvEscape(c)).join(','));
+                    }
+                }
+            }
+
+            // If no table found, try key-value extraction
+            if (csvRows.length === 0) {
+                csvRows.push('Field,Value');
+                for (const line of lines) {
+                    const trimmed = line.trim();
+                    // Match "**Key:** Value" or "Key: Value" or "- **Key:** Value"
+                    const match = trimmed.match(/^[\-\*\s]*\*{0,2}([^*:]+?)\*{0,2}\s*:\s*(.+)$/);
+                    if (match) {
+                        const key = cleanCell(match[1]);
+                        const value = cleanCell(match[2]);
+                        if (key && value) {
+                            csvRows.push(`${csvEscape(key)},${csvEscape(value)}`);
+                        }
+                    } else if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
+                        // Bullet points as single column
+                        const item = cleanCell(trimmed.replace(/^[\-\*]\s+/, ''));
+                        if (item) csvRows.push(`${csvEscape(item)},`);
+                    }
+                }
+            }
+
+            // If still nothing useful, export as single column
+            if (csvRows.length <= 1) {
+                csvRows = ['Content'];
+                for (const line of lines) {
+                    const cleaned = cleanCell(line);
+                    if (cleaned) csvRows.push(csvEscape(cleaned));
+                }
+            }
+
+            return csvRows.join('\n');
+        }
+
+        function cleanCell(text) {
+            // Remove markdown formatting characters
+            let clean = text.trim();
+            clean = clean.replace(/\*\*(.+?)\*\*/g, '$1');  // **bold**
+            clean = clean.replace(/\*(.+?)\*/g, '$1');        // *italic*
+            clean = clean.replace(/__(.+?)__/g, '$1');        // __bold__
+            clean = clean.replace(/_(.+?)_/g, '$1');          // _italic_
+            clean = clean.replace(/`(.+?)`/g, '$1');          // `code`
+            clean = clean.replace(/^#+\s*/, '');              // # headers
+            clean = clean.replace(/\[([^\]]+)\|([^\]]+)\]/g, '$1 ($2)'); // [name|id] citations
+            clean = clean.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');       // [text](url) links
+            clean = clean.replace(/[£$€]\s*/g, '');           // Currency symbols (keep numbers)
+            clean = clean.replace(/\u00a3/g, '');             // £ unicode
+            clean = clean.trim();
+            return clean;
+        }
+
+        function csvEscape(value) {
+            // Proper CSV escaping: wrap in quotes if contains comma, quote, or newline
+            const str = String(value).trim();
+            if (str.includes(',') || str.includes('"') || str.includes('\n')) {
+                return '"' + str.replace(/"/g, '""') + '"';
+            }
+            return str;
+        }
+
+        function renderMarkdown(text) {
+            if (!text) return '';
+
+            // Extract summary card if response has key metrics in first line
+            let summaryCard = '';
+            const lines = text.split('\n');
+            // Look for a first line/paragraph that looks like a summary (contains numbers + short)
+            if (lines.length > 3) {
+                const firstLine = lines[0].trim();
+                const hasMetrics = /\d/.test(firstLine) && firstLine.length < 200 && firstLine.length > 20;
+                if (hasMetrics && !firstLine.startsWith('#') && !firstLine.startsWith('|')) {
+                    const cleanSummary = firstLine.replace(/\*\*/g, '').replace(/\*/g, '');
+                    summaryCard = `<div class="summary-card"><div class="summary-title">${esc(cleanSummary)}</div></div>`;
+                    lines.shift(); // Remove from main content
+                    text = lines.join('\n');
+                }
+            }
+
+            let html = esc(text);
+
+            // Headers (### h3, ## h2, # h1)
+            html = html.replace(/^### (.+)$/gm, '<h4>$1</h4>');
+            html = html.replace(/^## (.+)$/gm, '<h3>$1</h3>');
+            html = html.replace(/^# (.+)$/gm, '<h2>$1</h2>');
+
+            // Bold (**text** or __text__)
+            html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+            html = html.replace(/__(.+?)__/g, '<strong>$1</strong>');
+
+            // Italic (*text* or _text_)
+            html = html.replace(/(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)/g, '<em>$1</em>');
+
+            // Inline code (`text`)
+            html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
+
+            // Horizontal rule (--- or ***)
+            html = html.replace(/^(-{3,}|\*{3,})$/gm, '<hr>');
+
+            // Unordered lists (- item or * item)
+            html = html.replace(/^[\-\*] (.+)$/gm, '<li>$1</li>');
+            html = html.replace(/((?:<li>.*<\/li>\n?)+)/g, '<ul>$1</ul>');
+
+            // Numbered lists (1. item)
+            html = html.replace(/^\d+\. (.+)$/gm, '<li>$1</li>');
+
+            // Tables (| col | col |)
+            html = html.replace(/^(\|.+\|)$/gm, function(match) {
+                const cells = match.split('|').filter(c => c.trim() !== '');
+                if (cells.every(c => /^[\s\-:]+$/.test(c))) return ''; // separator row
+                const isHeader = false;
+                const cellHtml = cells.map(c => `<td>${c.trim()}</td>`).join('');
+                return `<tr>${cellHtml}</tr>`;
+            });
+            html = html.replace(/((?:<tr>.*<\/tr>\n?)+)/g, '<table>$1</table>');
+
+            // Paragraphs — minimal spacing, no excessive breaks
+            html = html.replace(/\n{2,}/g, '\n');     // Collapse all multiple newlines to single
+            html = html.replace(/\n/g, '<br>');        // Single newlines to line breaks
+            
+            // Remove br before/after block elements
+            html = html.replace(/<br>\s*(<h[234]>)/g, '$1');
+            html = html.replace(/(<\/h[234]>)\s*<br>/g, '$1');
+            html = html.replace(/<br>\s*(<ul>)/g, '$1');
+            html = html.replace(/(<\/ul>)\s*<br>/g, '$1');
+            html = html.replace(/<br>\s*(<table>)/g, '$1');
+            html = html.replace(/(<\/table>)\s*<br>/g, '$1');
+            html = html.replace(/<br>\s*(<hr)/g, '$1');
+            html = html.replace(/(<hr>)\s*<br>/g, '$1');
+            html = html.replace(/<br>\s*(<div)/g, '$1');
+            html = html.replace(/(<\/div>)\s*<br>/g, '$1');
+            // Remove consecutive br tags
+            html = html.replace(/(<br>\s*){2,}/g, '<br>');
+            // Remove leading/trailing br
+            html = html.replace(/^(\s*<br>\s*)+/, '');
+            html = html.replace(/(\s*<br>\s*)+$/, '');
+
+            // Style citations [name | sys_id]
+            html = html.replace(/\[([^\]|]+)\s*\|\s*([^\]]+)\]/g, '<span class="citation" title="Record: $2">$1 <small>($2)</small></span>');
+
+            // Colour-coded status badges (order matters — match longer/negative terms first)
+            html = html.replace(/\bNon-compliant\b/gi, '##NONCOMPLIANT##');
+            html = html.replace(/\bNon compliant\b/gi, '##NONCOMPLIANT##');
+            html = html.replace(/\bOver-allocated\b/gi, '##OVERALLOCATED##');
+            html = html.replace(/\bOver allocated\b/gi, '##OVERALLOCATED##');
+            html = html.replace(/\bCompliant\b/g, '<span class="status-compliant">Compliant</span>');
+            html = html.replace(/##NONCOMPLIANT##/g, '<span class="status-noncompliant">Non-compliant</span>');
+            html = html.replace(/##OVERALLOCATED##/g, '<span class="status-overallocated">Over-allocated</span>');
+            html = html.replace(/\bOperational\b/g, '<span class="status-operational">Operational</span>');
+            html = html.replace(/\bRetired\b/g, '<span class="status-retired">Retired</span>');
+            html = html.replace(/\bActive\b/g, '<span class="status-active">Active</span>');
+            html = html.replace(/\bExpired\b/g, '<span class="status-expired">Expired</span>');
+            html = html.replace(/\bPending\b/g, '<span class="status-pending">Pending</span>');
+            html = html.replace(/\bCritical\b/g, '<span class="status-critical">Critical</span>');
+
+            html = html.replace(/<p>\s*(<h[234]>)/g, '$1');
+            html = html.replace(/(<\/h[234]>)\s*<\/p>/g, '$1');
+            html = html.replace(/<p>\s*(<ul>)/g, '$1');
+            html = html.replace(/(<\/ul>)\s*<\/p>/g, '$1');
+            html = html.replace(/<p>\s*(<table>)/g, '$1');
+            html = html.replace(/(<\/table>)\s*<\/p>/g, '$1');
+            html = html.replace(/<p>\s*<hr>\s*<\/p>/g, '<hr>');
+            html = html.replace(/<br>\s*<hr>/g, '<hr>');
+
+            return summaryCard + html;
+        }
+
+        async function send() {
+            const el=document.getElementById('ci'), t=el?.value?.trim();
+            if(!t||loading) return;
+            el.value='';el.style.height='auto';
+            msgs.push({role:'user',content:t,ts:Date.now()});
+            loading=true;render();
+            const hist=msgs.slice(0,-1).map(m=>({role:m.role,content:m.content}));
+            try {
+                const r=await fetch(`${API}/chat`,{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${authToken}`},body:JSON.stringify({message:t,conversation_history:hist,model_id:selectedModel})});
+                if (r.status === 401) { doLogout(); return; }
+                const d=await r.json();
+                msgs.push({role:'assistant',content:d.response||d.message||'No response.',tools:d.tools_used||[],err:!!d.error,ts:Date.now()});
+            } catch(e) {
+                msgs.push({role:'assistant',content:'Unable to reach the agent. Check if the server is running.',err:true,ts:Date.now()});
+            }
+            loading=false;render();
+            setTimeout(()=>document.getElementById('ci')?.focus(),100);
+        }
+
+        render();
+    </script>
+</body>
+</html>

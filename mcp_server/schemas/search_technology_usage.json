@@ -1,0 +1,36 @@
+{
+  "title": "search_technology_usage",
+  "description": "Search technology products in use — versions, install counts, vendors, and end-of-support dates. Helps identify outdated technologies and consolidation opportunities.",
+  "type": "object",
+  "properties": {
+    "product_name": {
+      "type": "string",
+      "description": "Product name to search for (partial match, case-insensitive). e.g., 'Oracle', 'Java', 'Windows'"
+    },
+    "category": {
+      "type": "string",
+      "description": "Technology category filter (e.g., Database, Runtime, Operating System, Middleware, Container Platform, ERP)"
+    },
+    "technology_type": {
+      "type": "string",
+      "description": "Technology type filter (e.g., RDBMS, Language Runtime, OS, Application Server, Container Orchestration)"
+    },
+    "vendor": {
+      "type": "string",
+      "description": "Vendor name to filter by (partial match, case-insensitive)"
+    },
+    "include_obsolete": {
+      "type": "boolean",
+      "description": "Include products where is_current=false (outdated versions still installed). Default: true",
+      "default": true
+    },
+    "limit": {
+      "type": "integer",
+      "description": "Maximum number of results to return (default 20, max 100)",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 20
+    }
+  },
+  "additionalProperties": false
+}

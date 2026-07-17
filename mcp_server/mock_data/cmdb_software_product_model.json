@@ -1,0 +1,148 @@
+{
+  "result": [
+    {
+      "sys_id": "spm_001",
+      "name": "Oracle Database",
+      "version": "19c",
+      "vendor": "vendor_001",
+      "category": "Database",
+      "technology_type": "RDBMS",
+      "edition": "Enterprise Edition",
+      "is_current": true,
+      "install_count": 85,
+      "end_of_support": "2027-04-30"
+    },
+    {
+      "sys_id": "spm_002",
+      "name": "Microsoft SQL Server",
+      "version": "2022",
+      "vendor": "vendor_002",
+      "category": "Database",
+      "technology_type": "RDBMS",
+      "edition": "Enterprise",
+      "is_current": true,
+      "install_count": 42,
+      "end_of_support": "2033-01-11"
+    },
+    {
+      "sys_id": "spm_003",
+      "name": "SAP S/4HANA",
+      "version": "2023",
+      "vendor": "vendor_003",
+      "category": "ERP",
+      "technology_type": "Application Platform",
+      "edition": "On-Premise",
+      "is_current": true,
+      "install_count": 12,
+      "end_of_support": "2030-12-31"
+    },
+    {
+      "sys_id": "spm_004",
+      "name": "Java Runtime Environment",
+      "version": "17",
+      "vendor": "vendor_001",
+      "category": "Runtime",
+      "technology_type": "Language Runtime",
+      "edition": "SE",
+      "is_current": true,
+      "install_count": 320,
+      "end_of_support": "2029-09-30"
+    },
+    {
+      "sys_id": "spm_005",
+      "name": "Java Runtime Environment",
+      "version": "11",
+      "vendor": "vendor_001",
+      "category": "Runtime",
+      "technology_type": "Language Runtime",
+      "edition": "SE",
+      "is_current": false,
+      "install_count": 145,
+      "end_of_support": "2026-09-30"
+    },
+    {
+      "sys_id": "spm_006",
+      "name": "Python",
+      "version": "3.12",
+      "vendor": "vendor_011",
+      "category": "Runtime",
+      "technology_type": "Language Runtime",
+      "edition": "Standard",
+      "is_current": true,
+      "install_count": 210,
+      "end_of_support": "2028-10-31"
+    },
+    {
+      "sys_id": "spm_007",
+      "name": "Red Hat Enterprise Linux",
+      "version": "9",
+      "vendor": "vendor_011",
+      "category": "Operating System",
+      "technology_type": "OS",
+      "edition": "Server",
+      "is_current": true,
+      "install_count": 480,
+      "end_of_support": "2032-05-31"
+    },
+    {
+      "sys_id": "spm_008",
+      "name": "Windows Server",
+      "version": "2022",
+      "vendor": "vendor_002",
+      "category": "Operating System",
+      "technology_type": "OS",
+      "edition": "Datacenter",
+      "is_current": true,
+      "install_count": 320,
+      "end_of_support": "2031-10-14"
+    },
+    {
+      "sys_id": "spm_009",
+      "name": "Windows Server",
+      "version": "2016",
+      "vendor": "vendor_002",
+      "category": "Operating System",
+      "technology_type": "OS",
+      "edition": "Standard",
+      "is_current": false,
+      "install_count": 85,
+      "end_of_support": "2027-01-12"
+    },
+    {
+      "sys_id": "spm_010",
+      "name": "Apache Tomcat",
+      "version": "10.1",
+      "vendor": "vendor_011",
+      "category": "Middleware",
+      "technology_type": "Application Server",
+      "edition": "Community",
+      "is_current": true,
+      "install_count": 95,
+      "end_of_support": "2028-12-31"
+    },
+    {
+      "sys_id": "spm_011",
+      "name": "Kubernetes",
+      "version": "1.29",
+      "vendor": "vendor_006",
+      "category": "Container Platform",
+      "technology_type": "Container Orchestration",
+      "edition": "EKS",
+      "is_current": true,
+      "install_count": 18,
+      "end_of_support": "2025-12-31"
+    },
+    {
+      "sys_id": "spm_012",
+      "name": "PostgreSQL",
+      "version": "16",
+      "vendor": "vendor_006",
+      "category": "Database",
+      "technology_type": "RDBMS",
+      "edition": "RDS",
+      "is_current": true,
+      "install_count": 65,
+      "end_of_support": "2028-11-09"
+    }
+  ]
+}

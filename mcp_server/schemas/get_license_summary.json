@@ -1,0 +1,26 @@
+{
+  "title": "get_license_summary",
+  "description": "Query license positions showing entitlements, usage, and compliance status",
+  "type": "object",
+  "properties": {
+    "vendor": {
+      "type": "string",
+      "description": "Vendor name to filter licenses by (partial match, case-insensitive)"
+    },
+    "product_name": {
+      "type": "string",
+      "description": "Product name to filter by (partial match, case-insensitive)"
+    },
+    "compliance_status": {
+      "type": "string",
+      "description": "Filter by compliance status",
+      "enum": ["Compliant", "Non-compliant", "Over-allocated"]
+    },
+    "include_aggregate": {
+      "type": "boolean",
+      "description": "Include aggregate summary (total licenses, total in use, non-compliant count)",
+      "default": false
+    }
+  },
+  "additionalProperties": false
+}
